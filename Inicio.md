@@ -4,7 +4,7 @@
 
 ### Servicios levantados
 
-* SSH (sshd)
+* [[SSH (sshd)|SSH]]
 * Apache (httpd)
 * FTP (vsftpd)
 * NTP (chronyd)
