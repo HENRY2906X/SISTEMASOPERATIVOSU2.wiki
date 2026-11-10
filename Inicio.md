@@ -6,6 +6,6 @@
 
 * [[SSH (sshd)|SSH]]
 * [[Apache (httpd)|Apache]]
-* FTP (vsftpd)
-* NTP (chronyd)
+* [[FTP (vsftpd)|FTP]]
+* [[NTP (chronyd)|NTP]]
 
