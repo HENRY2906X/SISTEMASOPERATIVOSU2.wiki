@@ -1,1 +1,11 @@
-Welcome to the SISTEMASOPERATIVOSU2 wiki!
+# Página principal 
+
+## Actividades de la Unidad 2 de la Asignatura de Sistemas Operativos I (Linux)
+
+### Servicios levantados
+
+* [[SSH (sshd)|SSH]]
+* [[Apache (httpd)|Apache]]
+* [[FTP (vsftpd)|FTP]]
+* [[NTP (chronyd)|NTP]]
+
