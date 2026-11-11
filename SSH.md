@@ -2,6 +2,7 @@
 
 ## Arquitectura y requisitos
 
+*
 
 ## Despliegue y configuración del servicio SSH
 
