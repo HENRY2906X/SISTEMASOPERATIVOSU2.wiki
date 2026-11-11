@@ -19,3 +19,9 @@
 
 ## Pruebas de Aceptación y Troubleshooting
 
+1. Se abre la terminal de MobaXterm y se selecciona la sesión de SSH
+2. Se inicia con la ip de la máquina donde se ejecuta el servidor, un usuario válido y la contraseña asignada
+3. Se observa la conexión correcta del servicio SSH
+* Conexión al servidor con MobaXterm mediante SSH
+<img width="966" height="546" alt="Captura de pantalla 2026-10-15 143451" src="https://github.com/user-attachments/assets/9d042420-3c8c-48a5-806b-0d1c1e38e949" />
+
