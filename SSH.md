@@ -14,6 +14,15 @@
     * Firewall-cmd
 * Credenciales de un usuario con shell funcional y activa en el servidor
 
+### Requisitos de Red y Parametrización de Seguridad
+* Puerto Predeterminado: 22/TCP (utilizado en el arranque base inicial).
+
+* Puerto Personalizado: 2222/TCP (puerto no estándar para mitigar escaneos y ataques automatizados de fuerza bruta).
+
+* Reglas de Red: Permiso de ingreso en el firewall al puerto personalizado 2222/TCP de forma permanente.
+
+* Política de SELinux: Inclusión del puerto 2222/TCP dentro de la etiqueta de contexto
+
 ## Despliegue y configuración del servicio SSH
 
 1. Se activa el inicio del servicio con el inicio de la máquina con el comando `sudo systemctl enable sshd`
