@@ -8,4 +8,4 @@
 ## Requisitos de Infraestructura
 1. CentOS Stream 10
 2. Paquetes requeridos
- 1.1 vsftpd, firewalld, policycoreutils-python-utils
+ *vsftpd, firewalld, policycoreutils-python-utils
