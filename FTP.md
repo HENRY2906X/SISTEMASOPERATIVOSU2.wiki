@@ -29,19 +29,4 @@
 3. Se respalda el archivo original de configuración:
  - sudo cp /etc/vsftpd/vsftpd.conf /etc/vsftpd/vsftpd.conf.bak
 4. Se modifica /etc/vsftpd/vsftpd.conf con nano para asegurar la transferencia pasiva, la restricción de usuarios y la prevención de demoras por DNS:
- ## Desactivar acceso anónimo y habilitar acceso local
-anonymous_enable=NO
-local_enable=YES
-write_enable=YES
-
-# Enjaulamiento (chroot) de usuarios en su directorio raíz
-chroot_local_user=YES
-allow_writeable_chroot=YES
-#chroot_list_enable=YES
-
-# Rango de puertos pasivos
-pasv_min_port=30000
-pasv_max_port=31000
-
-# Desactivar búsqueda inversa de DNS (evita timeouts)
-reverse_lookup_enable=NO
+ # Desactivar acceso anónimo y habilitar acceso local
