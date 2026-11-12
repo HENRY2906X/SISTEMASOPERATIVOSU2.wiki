@@ -54,5 +54,9 @@
 
 ### Contingencia a posibles errores
 
-* Error 403
-    * Causa: 
+* Error 403:
+    * Causa: El contexto de seguridad de SELinux en los archivos copiados es incorrecto o faltan permisos de lectura a nivel de sistema de archivos.
+    * Posible solución: Asignar el tipo de contexto correcto con ``sudo chcon -t httpd_sys_content_t /ruta/al/archivo`` y corregir permisos con ``sudo chmod 644 /ruta/al/archivo``.
+* Incapacidad de conexión remota desde clientes (Tiempo de espera agotado):
+    * Causa: El servicio http no está permitido dentro de la zona activa de ``firewalld``.
+    * Solución: Ejecutar ``sudo firewall-cmd --add-service=http --permanent && sudo firewall-cmd --reload`` y comprobar las reglas con ``sudo firewall-cmd --list-all``.
