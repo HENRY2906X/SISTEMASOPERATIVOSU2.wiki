@@ -17,6 +17,7 @@
 ## Matriz de Puertos y Servicios (Firewalld / SELinux)
 | Servicio | Puerto | Dirección | Estado Firewall | Regla SELinux |
 |---|---|---|---|---|
-| FTP | 21/TCP | Entrada | Permitido | Habilitado |
-| FTP Pasivo | 40000-40100/TCP | Entrada | Permitido | Configurado |
-| SSH | 22/TCP | Entrada | Permitido | Habilitado |
+| FTP Control | 21/TCP | Entrada | Permitido | Permitido (service=ftp) |
+| FTP Pasivo | 30000-31000/TCP | Entrada | Permitido | Permitido (port=30000-31000/tcp) |
+| Acceso a Archivos| N/A | Local | Permitido | N/A |
+
