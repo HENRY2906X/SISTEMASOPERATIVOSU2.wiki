@@ -12,3 +12,8 @@
    - firewalld
    - policycoreutils-python-utils
 
+3. Crear cuenta de usuario: Usuario dedicado (kherftp / henry_ftp) configurado con la shell restringida /sbin/nologin
+
+Matriz de Puertos y Servicios (Firewalld / SELinux)
+|Servicio| Puerto | Dirección | Estado Firewalld | Regla SELinux |
+|........|........|...........|..................|...............|
