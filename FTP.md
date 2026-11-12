@@ -14,6 +14,9 @@
 
 3. Crear cuenta de usuario: Usuario dedicado (kherftp / henry_ftp) configurado con la shell restringida /sbin/nologin
 
-Matriz de Puertos y Servicios (Firewalld / SELinux)
-|Servicio| Puerto | Dirección | Estado Firewalld | Regla SELinux |
-|........|........|...........|..................|...............|
+## Matriz de Puertos y Servicios (Firewalld / SELinux)
+| Servicio | Puerto | Dirección | Estado Firewall | Regla SELinux |
+|---|---|---|---|---|
+| FTP | 21/TCP | Entrada | Permitido | Habilitado |
+| FTP Pasivo | 40000-40100/TCP | Entrada | Permitido | Configurado |
+| SSH | 22/TCP | Entrada | Permitido | Habilitado |
