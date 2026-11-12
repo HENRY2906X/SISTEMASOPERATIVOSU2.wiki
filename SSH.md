@@ -2,7 +2,17 @@
 
 ## Arquitectura y requisitos
 
-*
+### Arquitectura
+* Servidor Linux CentOS ejecutando el servicio
+* Cliente Terminal de administración en la estación cliente utilizando un cliente SSH
+* Dirección IP estática asignada al servidor en la interfaz de red
+
+### Requisitos
+* Sistema Operativo base en este proyecto CentOS Stream 10
+* Paquetes necesarios:
+    * Openssh-server
+    * Firewall-cmd
+* Credenciales de un usuario con shell funcional y activa en el servidor
 
 ## Despliegue y configuración del servicio SSH
 
