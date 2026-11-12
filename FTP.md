@@ -21,3 +21,27 @@
 | FTP Pasivo | 30000-31000/TCP | Entrada | Permitido | Permitido (port=30000-31000/tcp) |
 | Acceso a Archivos| N/A | Local | Permitido | N/A |
 
+##2 Despliegue y Configuración
+1. Se instala el paquete del servidor FTP:
+  - sudo dnf install -y vsftpd
+2. Se habilita el inicio automático del servicio y se arranca el demonio:
+ - sudo systemctl enable --now vsftpd
+3. Se respalda el archivo original de configuración:
+ - sudo cp /etc/vsftpd/vsftpd.conf /etc/vsftpd/vsftpd.conf.bak
+4. Se modifica /etc/vsftpd/vsftpd.conf con nano para asegurar la transferencia pasiva, la restricción de usuarios y la prevención de demoras por DNS:
+ ## Desactivar acceso anónimo y habilitar acceso local
+anonymous_enable=NO
+local_enable=YES
+write_enable=YES
+
+# Enjaulamiento (chroot) de usuarios en su directorio raíz
+chroot_local_user=YES
+allow_writeable_chroot=YES
+#chroot_list_enable=YES
+
+# Rango de puertos pasivos
+pasv_min_port=30000
+pasv_max_port=31000
+
+# Desactivar búsqueda inversa de DNS (evita timeouts)
+reverse_lookup_enable=NO
