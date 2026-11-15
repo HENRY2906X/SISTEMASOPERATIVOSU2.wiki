@@ -38,5 +38,11 @@
 * El demonio `chronyd` se ejecuta por defecto bajo el dominio restringido `chronyd_t.` Al utilizar las rutas del sistema y el puerto predeterminado (UDP 123), no se requiere alterar políticas ni booleanos de SELinux.
 
 ## Pruebas de Aceptación y Troubleshooting
-* 
+### Conexión en Windows 
+* Presionar `Win + R` y escribir `timedate.cpl`
+* Ir a la pestaña `Hora de Internet` y hacer clic en `Cambiar Configuración`
+* Marcar la casilla "Sicronizar con un servidor de horario de Internet"
+* En el cuadro "Servidor" borrar lo que haya y escribir la **IP del servidor CentOS**
+* Hacer clic en `Actualizar ahora` y luego en `Aceptar` 
+
 
