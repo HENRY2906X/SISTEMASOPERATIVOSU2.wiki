@@ -10,6 +10,5 @@
 * [[NTP (chronyd)|NTP]]
 
 ### Documentación por:
-* [[Karina León|karina.leon@ucuenca.edu.ec]]
-* Henry Merchán|henry.merchanm@ucuenca.edu.ec]]
-
+* [Karina León](mailto:karina.leon@ucuenca.edu.ec)
+* [Henry Merchán](mailto:henry.merchanm@ucuenca.edu.ec)
