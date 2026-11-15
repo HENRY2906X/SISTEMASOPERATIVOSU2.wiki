@@ -9,3 +9,7 @@
 * [[FTP (vsftpd)|FTP]]
 * [[NTP (chronyd)|NTP]]
 
+### Documentación por:
+* Karina León
+* Henry Merchán
+
