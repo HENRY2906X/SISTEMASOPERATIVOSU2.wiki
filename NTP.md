@@ -44,5 +44,21 @@
 * Marcar la casilla "Sicronizar con un servidor de horario de Internet"
 * En el cuadro "Servidor" borrar lo que haya y escribir la **IP del servidor CentOS**
 * Hacer clic en `Actualizar ahora` y luego en `Aceptar` 
+* Debe salir como respuesta que la conexión fue exitosa como se ve en el ejemplo
+<img width="510" height="617" alt="image" src="https://github.com/user-attachments/assets/bd277988-4d29-414d-978c-3c5f2bdce0f6" />
 
+### Comprobación de la conexión 
+* En el servidor CentOS se ejecuta el comando `chronyc clients`, se debería visualizar un listado de los clientes conectados, como se ve en el ejemplo
+<img width="813" height="143" alt="image" src="https://github.com/user-attachments/assets/0f18b525-ff0b-4fc6-bd4b-d6f2c8095c7e" />
+
+## Contingencia a posibles errores
+* El cliente Windows muestra el error "The computer did not resync because no time data was available".
+    * Causa: El servidor CentOS no tiene acceso a Internet y le falta la directiva de estrato local.
+    * Solución: Añadir `local stratum 10` en `/etc/chrony.conf` en CentOS y reiniciar el servicio con `sudo systemctl restart chronyd`
+* Tiempo de espera agotado
+    * Causa: El puerto UDP 123 está bloqueado por `firewalld` en el servidor CentOS.
+    * Solución: Ejecutar `sudo firewall-cmd --add-service=ntp --permanent` seguido de `sudo firewall-cmd --reload`.
+* El reloj del servidor presenta un desfase (drift) superior a 1000 segundos y no se ajusta automáticamente.
+    * Causa: Chrony evita realizar saltos de tiempo drásticos por defecto si el margen de error es excesivo.
+    * Solución: Forzar la corrección inmediata en CentOS ejecutando `chronyc makestep`.
 
