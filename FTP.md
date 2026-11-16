@@ -16,11 +16,11 @@
 3. Crear cuenta de usuario: Usuario dedicado (kherftp / henry_ftp) configurado con la shell restringida /sbin/nologin
 
 ## Matriz de Puertos y Servicios (Firewalld / SELinux)
-| Servicio | Puerto | Dirección | Estado Firewall | Regla SELinux |
+| Servicio | Puerto | Dirección | Estado Firewall | Acción |
 |---|---|---|---|---|
-| FTP Control | 21/TCP | Entrada | Permitido | Permitido (service=ftp) |
-| FTP Pasivo | 30000-31000/TCP | Entrada | Permitido | Permitido (port=30000-31000/tcp) |
-| Acceso a Archivos| N/A | Local | Permitido | N/A |
+| FTP Control | 21/TCP | Entrada | Permitido (service=ftp) | Permitido conexión al demonio vsftpd |
+| FTP Pasivo | 30000-31000/TCP | Entrada | Permitido (port=30000-31000/tcp) | Conexiones pasivas de transferencia|
+| Acceso a Archivos| N/A | Local | N/A |  ftpd_full_access activado (1)|
 
 ## 2 Despliegue y Configuración
 1. Se instala el paquete del servidor FTP:
@@ -31,3 +31,6 @@
  - sudo cp /etc/vsftpd/vsftpd.conf /etc/vsftpd/vsftpd.conf.bak
 4. Se modifica /etc/vsftpd/vsftpd.conf con nano para asegurar la transferencia pasiva, la restricción de usuarios y la prevención de demoras por DNS:
  # Desactivar acceso anónimo y habilitar acceso local
+- anonymous_enable=NO
+- local_enable=YES
+- write_enable=YES
