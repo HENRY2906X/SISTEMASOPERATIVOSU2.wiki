@@ -34,3 +34,5 @@
 - anonymous_enable=NO
 - local_enable=YES
 - write_enable=YES
+**Enjaulamiento (chroot) de usuarios en su directorio raíz**
+
