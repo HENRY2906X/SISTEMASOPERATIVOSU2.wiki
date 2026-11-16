@@ -47,7 +47,7 @@
 - pasv_min_port=30000
 - pasv_max_port=31000
 
--#**Desactivar búsqueda inversa de DNS **
+-#**Desactivar búsqueda inversa de DNS**
 - reverse_lookup_enable=NO
 
 **5. Se crea el usuario del servicio sin acceso directo a la consola del servidor:**
