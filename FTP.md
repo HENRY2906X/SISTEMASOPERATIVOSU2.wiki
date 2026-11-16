@@ -88,12 +88,12 @@
  - **Causa:** vsftpd requiere el archivo de lista de excepciones al estar la opción chroot_list_enable=YES activa sin que exista el archivo en el sistema.
  - **Solución:** Desactivar la directiva en /etc/vsftpd/vsftpd.conf comentando la línea (#chroot_list_enable=YES) o crear el archivo vacío mediante sudo touch /etc/vsftpd/chroot_list, seguido de sudo systemctl restart vsftpd.
 
-2. **Fallo de Autenticación PAM ** (pam_shells: User has an invalid shell '/sbin/nologin')
+2. **Fallo de Autenticación PAM** (pam_shells: User has an invalid shell '/sbin/nologin')
 
 - **Causa:** El módulo de seguridad PAM valida la shell del usuario contra /etc/shells. Si no está incluida o difiere del enlace simbólico (/usr/sbin/nologin), la contraseña es rechazada.
 -  **Solución:** Registrar ambas rutas en el sistema (echo "/sbin/nologin" | sudo tee -a /etc/shells y echo "/usr/sbin/nologin" | sudo tee -a /etc/shells) y actualizar la cuenta con sudo usermod -s /usr/sbin/nologin <usuario>.
 
-3.** Tiempo de espera agotado (Timeout de 20 segundos) tras la contraseña o bloqueo de escritura**
+3.**Tiempo de espera agotado (Timeout de 20 segundos) tras la contraseña o bloqueo de escritura**
 
 - **Causa:** Consultas inversas de DNS (rDNS) fallidas hacia el cliente en redes locales o restricciones en las políticas de SELinux para la transferencia de archivos.
 -**Solución:** reverse_lookup_enable=NO en /etc/vsftpd/vsftpd.conf, ejecutar sudo setsebool -P ftpd_full_access 1 para SELinux y reiniciar el demonio con sudo systemctl restart vsftpd.
