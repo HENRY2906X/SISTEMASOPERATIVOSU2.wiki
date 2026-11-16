@@ -70,7 +70,8 @@
 - Desde FileZilla o MobaXterm se ingresa la IP del servidor (10.21.165.23 / 10.94.38.119), el usuario (kherftp / henry_ftp) y el puerto 21.
     - El siguiente ejemplo es solo una representación de como debería mostrar el resultado de validación y el resultado esperado:
 <img width="962" height="676" alt="image" src="https://github.com/user-attachments/assets/e9c6c180-b896-410a-a26b-6feb1eebacff" />
-    - **Resultado esperado:** Respuesta 220 (vsFTPd 3.0.5) seguida de 230 Login successful.
+   
+ - **Resultado esperado:** Respuesta 220 (vsFTPd 3.0.5) seguida de 230 Login successful.
 
 2. Aislamiento enjaulado (chroot):
 - Intentar la navegación a directorios superiores (cd /etc o cd /var).
@@ -93,5 +94,6 @@
 -  **Solución:** Registrar ambas rutas en el sistema (echo "/sbin/nologin" | sudo tee -a /etc/shells y echo "/usr/sbin/nologin" | sudo tee -a /etc/shells) y actualizar la cuenta con sudo usermod -s /usr/sbin/nologin <usuario>.
 
 3.** Tiempo de espera agotado (Timeout de 20 segundos) tras la contraseña o bloqueo de escritura**
+
 - **Causa:** Consultas inversas de DNS (rDNS) fallidas hacia el cliente en redes locales o restricciones en las políticas de SELinux para la transferencia de archivos.
 -**Solución:** reverse_lookup_enable=NO en /etc/vsftpd/vsftpd.conf, ejecutar sudo setsebool -P ftpd_full_access 1 para SELinux y reiniciar el demonio con sudo systemctl restart vsftpd.
