@@ -83,13 +83,13 @@
 
 # Troubleshooting
 
-1. **Error**
- - 500 OOPS: could not read chroot() list file:/etc/vsftpd/chroot_list
+1. **Error**: 500 OOPS: could not read chroot() list file:/etc/vsftpd/chroot_list
+
  - **Causa:** vsftpd requiere el archivo de lista de excepciones al estar la opción chroot_list_enable=YES activa sin que exista el archivo en el sistema.
  - **Solución:** Desactivar la directiva en /etc/vsftpd/vsftpd.conf comentando la línea (#chroot_list_enable=YES) o crear el archivo vacío mediante sudo touch /etc/vsftpd/chroot_list, seguido de sudo systemctl restart vsftpd.
 
-2. **Fallo de Autenticación PAM **
-- (pam_shells: User has an invalid shell '/sbin/nologin')
+2. **Fallo de Autenticación PAM ** (pam_shells: User has an invalid shell '/sbin/nologin')
+
 - **Causa:** El módulo de seguridad PAM valida la shell del usuario contra /etc/shells. Si no está incluida o difiere del enlace simbólico (/usr/sbin/nologin), la contraseña es rechazada.
 -  **Solución:** Registrar ambas rutas en el sistema (echo "/sbin/nologin" | sudo tee -a /etc/shells y echo "/usr/sbin/nologin" | sudo tee -a /etc/shells) y actualizar la cuenta con sudo usermod -s /usr/sbin/nologin <usuario>.
 
