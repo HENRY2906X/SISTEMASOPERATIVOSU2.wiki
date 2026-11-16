@@ -67,7 +67,7 @@
 # 04. Pruebas de Aceptación y Troubleshooting
 1. Conexión y Autenticación:
 - Desde FileZilla o MobaXterm se ingresa la IP del servidor (10.21.165.23 / 10.94.38.119), el usuario (kherftp / henry_ftp) y el puerto 21.
-   - El siguiente ejemplo es solo una representación de como debería mostrar el resultado de validación y el resultado esperado:
+    - El siguiente ejemplo es solo una representación de como debería mostrar el resultado de validación y el resultado esperado:
 <img width="962" height="676" alt="image" src="https://github.com/user-attachments/assets/e9c6c180-b896-410a-a26b-6feb1eebacff" />
-- **Resultado esperado**
-- Respuesta 220 (vsFTPd 3.0.5) seguida de 230 Login successful.
+    - **Resultado esperado**
+    - Respuesta 220 (vsFTPd 3.0.5) seguida de 230 Login successful.
