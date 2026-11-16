@@ -78,9 +78,9 @@
 - **Resultado Esperado:** Apertura exitosa del canal de datos pasivo entre los puertos 30000 y 31000 sin demoras ni interrupciones.
 # Troubleshooting
 1. **Error**
-- 500 OOPS: could not read chroot() list file:/etc/vsftpd/chroot_list
-- **Causa:** vsftpd requiere el archivo de lista de excepciones al estar la opción chroot_list_enable=YES activa sin que exista el archivo en el sistema.
-- **Solución:** Desactivar la directiva en /etc/vsftpd/vsftpd.conf comentando la línea (#chroot_list_enable=YES) o crear el archivo vacío mediante sudo touch /etc/vsftpd/chroot_list, seguido de sudo systemctl restart vsftpd.
+ - 500 OOPS: could not read chroot() list file:/etc/vsftpd/chroot_list
+ - **Causa:** vsftpd requiere el archivo de lista de excepciones al estar la opción chroot_list_enable=YES activa sin que exista el archivo en el sistema.
+ - **Solución:** Desactivar la directiva en /etc/vsftpd/vsftpd.conf comentando la línea (#chroot_list_enable=YES) o crear el archivo vacío mediante sudo touch /etc/vsftpd/chroot_list, seguido de sudo systemctl restart vsftpd.
 2. **Fallo de Autenticación PAM **
 - (pam_shells: User has an invalid shell '/sbin/nologin')
 - **Causa:** El módulo de seguridad PAM valida la shell del usuario contra /etc/shells. Si no está incluida o difiere del enlace simbólico (/usr/sbin/nologin), la contraseña es rechazada.
